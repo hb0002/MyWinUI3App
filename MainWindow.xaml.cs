@@ -1,32 +1,37 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
+using System;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
-
-namespace MyWinUI3App;
-
-public sealed partial class MainWindow : Window
+namespace MyWinUI3App
 {
-    public MainWindow()
+    /// <summary>
+    /// Das Hauptfenster der Anwendung.
+    /// </summary>
+    public sealed partial class MainWindow : Window
     {
-        InitializeComponent();
+        public MainWindow()
+        {
+            // Initialisiert alle Elemente, die in der XAML-Datei definiert sind.
+            // Ohne diesen Aufruf bleibt das Fenster leer!
+            this.InitializeComponent();
 
-        ExtendsContentIntoTitleBar = true;
-        SetTitleBar(AppTitleBar);
+            // Setzt den Text oben in der Fensterzeile
+            this.Title = "Mein C# CLI Projekt";
+        }
 
-        AppWindow.SetIcon("Assets/AppIcon.ico");
+        /// <summary>
+        /// Diese Methode wird ausgeführt, wenn der Button 'myButton' geklickt wird.
+        /// </summary>
+        private void myButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Wir ändern den Text des Buttons
+            myButton.Content = "Geklickt!";
+            
+            // Wir schreiben eine Nachricht in den leeren TextBlock
+            resultText.Text = "Synchronisation mit GitHub bereit!";
+            
+            // Kleiner Bonus: Konsolenausgabe im Terminal
+            Console.WriteLine("Button wurde erfolgreich im WinUI-Fenster gedrückt.");
+        }
     }
 }
