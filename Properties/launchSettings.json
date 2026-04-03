@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "MyWinUI3App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "MyWinUI3App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
